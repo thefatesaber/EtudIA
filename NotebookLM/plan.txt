@@ -1,0 +1,132 @@
+IMPORTANT: You must use the current tech stack 
+
+Framework principal : Next.js 14.1.1 (App Router, Server Actions, SSR)
+
+Langage : TypeScript 5
+
+UI / Frontend :
+
+React 18
+Tailwind CSS 3.3.0
+PostCSS 8 + Autoprefixer 10
+Shadcn/ui (composants basés sur Radix UI)
+Radix UI (react-avatar, react-dialog, react-progress, react-separator, react-slot)
+class-variance-authority 0.7.0
+clsx 2.1.0
+tailwind-merge 2.2.1
+tailwind-css-animate 1.0.7
+Lucide React 0.344.0 (icônes)
+React Circular Progressbar 2.1.0
+React Confetti 6.1.0
+Sonner 1.4.3 (toasts/notifications)
+next-themes 0.2.1 (mode sombre)
+Police : Nunito (Google Fonts)
+State management : Zustand 4.5.2
+
+Authentification : Clerk 4.29.9 (@clerk/nextjs)
+
+Backend / Base de données : Convex (backend-as-a-service, base de données temps réel, queries et mutations)
+
+Tables en base : courses, units, lessons, challenges, challengeOptions, challengeProgress, userProgress, userSubscription, agendaEvents
+
+Paiement : Stripe 14.20.0 (abonnement Pro, webhooks)
+
+Administration : React Admin 4.16.12 + ra-data-simple-rest 4.16.12
+
+Hooks utilitaires : react-use 17.5.0
+
+Linting : ESLint 8 + eslint-config-next 14.1.1 (core-web-vitals)
+
+Scripts : tsx 4.7.1 (exécution TypeScript pour les scripts de seed)
+
+Gestionnaire de paquets : NPM
+
+Déploiement : Vercel
+
+Goal: Build a NotebookLM-style AI document analysis feature.
+
+AI Provider
+Use OpenRouter as the LLM provider.
+The OpenRouter API key will be stored in environment variables.
+
+The AI should be able to:
+
+read uploaded documents
+answer questions based ONLY on those documents
+generate summaries
+generate study notes
+generate quizzes from the documents
+
+Core Features
+Document Upload System
+
+Allow users to upload documents (PDF, TXT, Markdown initially).
+Store documents in the existing storage system of the project.
+Extract text from documents after upload.
+
+Document Processing
+
+Split documents into chunks.
+Store chunks for retrieval.
+Implement a simple RAG (Retrieval Augmented Generation) pipeline.
+
+Vector Search
+
+Create embeddings for document chunks.
+Store them in a vector store compatible with the current stack.
+Retrieve relevant chunks when a user asks a question.
+
+AI Chat Interface
+Create a chat interface where users can:
+
+ask questions about uploaded documents
+request summaries
+request explanations
+generate study guides
+
+The AI must:
+
+answer strictly using retrieved document chunks
+cite the source section when possible
+
+Prompting Strategy
+System prompt example:
+
+"You are an AI assistant that answers questions strictly using the provided documents.
+If the answer is not in the documents, say you don't know."
+
+OpenRouter Integration
+Implement a wrapper for OpenRouter API calls.
+
+Requirements:
+
+streaming responses if supported
+configurable model (via env variable)
+clean error handling
+reusable service layer
+
+Extra Features
+Add helper actions:
+
+"Summarize document"
+"Create study notes"
+"Generate quiz questions"
+"Explain like I'm 12"
+
+Code Quality
+
+Follow the existing project architecture
+Reuse existing utilities
+Write modular code
+Add comments
+Avoid unnecessary dependencies
+
+Deliverables
+Provide:
+
+backend services for document ingestion
+AI service using OpenRouter
+vector search implementation
+frontend chat UI connected to the backend
+example prompts
+instructions to run the feature
